@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://box-shadow.pages.dev/sitemap.xml

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Box Shadow Generator — Free CSS Shadow Maker</title>
+<meta name="description" content="Free CSS box-shadow generator with multiple layers, presets, live preview, and Tailwind output. Create Material, Neumorphism, and custom shadows instantly.">
+<meta property="og:title" content="Box Shadow Generator — Free CSS Shadow Maker">
+<meta property="og:description" content="Free CSS box-shadow generator with multiple layers, presets, live preview, and Tailwind output.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://box-shadow.pages.dev">
+<meta property="og:image" content="https://box-shadow.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Box Shadow Generator — Free CSS Shadow Maker">
+<meta name="twitter:description" content="Free CSS box-shadow generator with multiple layers, presets, live preview, and Tailwind output.">
+<link rel="canonical" href="https://box-shadow.pages.dev">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Box Shadow Generator",
+  "description": "Free CSS box-shadow generator with multiple layers, presets, live preview, and Tailwind output.",
+  "url": "https://box-shadow.pages.dev",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is CSS box-shadow?", "acceptedAnswer": { "@type": "Answer", "text": "CSS box-shadow is a property that adds shadow effects around an element's frame. You can set multiple effects separated by commas. Each shadow is defined by horizontal and vertical offsets, blur radius, spread radius, and color." }},
+    { "@type": "Question", "name": "How do I create a neumorphism shadow?", "acceptedAnswer": { "@type": "Answer", "text": "Neumorphism combines a light shadow on one side and a dark shadow on the opposite side of an element to create a soft, extruded plastic look. Use our Neumorphism presets to get started instantly." }},
+    { "@type": "Question", "name": "Can I use multiple shadows on one element?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! CSS box-shadow supports comma-separated values for multiple shadow layers. Our generator supports up to 5 layers with drag-to-reorder functionality." }}
+  ]
+}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d1117;--surface:#161b22;--surface2:#21262d;--border:#30363d;--text:#e6edf3;--text2:#8b949e;--accent:#58a6ff;--accent2:#1f6feb;--success:#3fb950;--danger:#f85149;--radius:8px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+header{padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:32px}
+header .container{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:20px;font-weight:600}
+header h1 span{color:var(--accent)}
+header nav{display:flex;gap:16px;font-size:14px}
+.hero{text-align:center;padding:40px 0 32px}
+.hero h2{font-size:36px;font-weight:700;margin-bottom:12px}
+.hero p{color:var(--text2);font-size:18px;max-width:600px;margin:0 auto}
+.app{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px}
+@media(max-width:800px){.app{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.preview-panel{display:flex;flex-direction:column;align-items:center;gap:20px}
+.preview-box-wrap{width:100%;min-height:340px;background:var(--bg);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;position:relative}
+.preview-box{width:200px;height:200px;background:#fff;border-radius:12px;transition:box-shadow .15s ease}
+.controls-panel{display:flex;flex-direction:column;gap:16px}
+.panel-title{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);margin-bottom:4px}
+.layer-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.layer-tab{padding:6px 14px;border-radius:6px;font-size:13px;cursor:pointer;background:var(--surface2);border:1px solid var(--border);color:var(--text2);transition:all .15s;user-select:none}
+.layer-tab.active{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.layer-tab .del{margin-left:6px;color:var(--danger);font-weight:bold}
+.layer-tab.drag-over{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.add-layer-btn{padding:6px 12px;border-radius:6px;font-size:13px;cursor:pointer;background:transparent;border:1px dashed var(--border);color:var(--text2);transition:all .15s}
+.add-layer-btn:hover{border-color:var(--accent);color:var(--accent)}
+.add-layer-btn:disabled{opacity:.4;cursor:not-allowed}
+.layer-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.control-group{display:flex;flex-direction:column;gap:4px}
+.control-group.full{grid-column:1/-1}
+.control-group label{font-size:12px;color:var(--text2);display:flex;justify-content:space-between}
+.control-group label span{color:var(--accent);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:3px;background:var(--surface2);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}
+input[type=color]{width:100%;height:32px;border:1px solid var(--border);border-radius:4px;background:var(--surface2);cursor:pointer;padding:2px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0}
+.toggle{position:relative;width:40px;height:22px;cursor:pointer}
+.toggle input{opacity:0;width:0;height:0}
+.toggle .slider{position:absolute;inset:0;background:var(--surface2);border-radius:11px;transition:.2s}
+.toggle .slider:before{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s}
+.toggle input:checked+.slider{background:var(--accent2)}
+.toggle input:checked+.slider:before{transform:translateX(18px)}
+.presets-section{margin-bottom:48px}
+.presets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:16px}
+.preset-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:center;transition:all .15s}
+.preset-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.preset-preview{width:60px;height:60px;background:#fff;border-radius:8px;margin:0 auto 10px}
+.preset-name{font-size:13px;font-weight:500}
+.output-section{margin-bottom:48px}
+.code-block{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.code-tabs{display:flex;border-bottom:1px solid var(--border)}
+.code-tab{padding:10px 20px;font-size:13px;cursor:pointer;background:transparent;border:none;color:var(--text2);border-bottom:2px solid transparent}
+.code-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.code-content{padding:16px;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:13px;white-space:pre-wrap;word-break:break-all;color:var(--text);min-height:60px}
+.copy-btn{position:absolute;top:40px;right:12px;padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;background:var(--accent2);border:none;color:#fff;transition:all .15s}
+.copy-btn:hover{background:var(--accent)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-bottom:48px}
+.feature{padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.feature h3{font-size:18px;margin-bottom:8px}
+.feature p{color:var(--text2);font-size:14px}
+.faq{margin-bottom:48px}
+.faq-item{border-bottom:1px solid var(--border);padding:16px 0}
+.faq-q{font-size:16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-q::after{content:'+';font-size:20px;color:var(--text2);transition:transform .2s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--text2);font-size:14px;line-height:1.7}
+.faq-item.open .faq-a{max-height:300px;padding-top:12px}
+.email-widget{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;text-align:center;margin-bottom:48px}
+.email-widget h3{font-size:20px;margin-bottom:8px}
+.email-widget p{color:var(--text2);margin-bottom:16px;font-size:14px}
+.email-form{display:flex;gap:8px;max-width:440px;margin:0 auto}
+.email-form input{flex:1;padding:10px 14px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;outline:none}
+.email-form input:focus{border-color:var(--accent)}
+.email-form button{padding:10px 20px;border-radius:6px;border:none;background:var(--accent2);color:#fff;font-size:14px;cursor:pointer;white-space:nowrap}
+.email-form button:hover{background:var(--accent)}
+.cross-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:48px}
+.cross-link{display:flex;align-items:center;gap:12px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);transition:border-color .15s}
+.cross-link:hover{border-color:var(--accent);text-decoration:none}
+.cross-link .icon{font-size:24px}
+.cross-link .label{font-size:14px;font-weight:500}
+footer{text-align:center;padding:32px 0;border-top:1px solid var(--border);color:var(--text2);font-size:13px}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;background:var(--success);color:#fff;border-radius:6px;font-size:14px;opacity:0;transform:translateY(10px);transition:all .2s;pointer-events:none;z-index:999}
+.toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<h1>Box Shadow <span>Generator</span></h1>
+<nav>
+<a href="#generator">Generator</a>
+<a href="#presets">Presets</a>
+<a href="#features">Features</a>
+<a href="#faq">FAQ</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<h2>Free CSS Box Shadow Generator</h2>
+<p>Create beautiful CSS box-shadows with live preview, multiple layers, and instant code output.</p>
+</div>
+</section>
+
+<section class="app container" id="generator">
+<div class="panel preview-panel">
+<div class="panel-title">Live Preview</div>
+<div class="preview-box-wrap">
+<div class="preview-box" id="previewBox"></div>
+</div>
+</div>
+<div class="panel controls-panel">
+<div class="panel-title">Shadow Layers</div>
+<div class="layer-tabs" id="layerTabs"></div>
+<div class="layer-controls" id="layerControls"></div>
+</div>
+</section>
+
+<section class="presets-section container" id="presets">
+<div class="panel-title" style="font-size:16px;margin-bottom:8px">Presets</div>
+<div class="presets-grid" id="presetsGrid"></div>
+</section>
+
+<section class="output-section container">
+<div class="panel-title" style="font-size:16px;margin-bottom:12px">Generated Code</div>
+<div class="code-block">
+<div class="code-tabs">
+<button class="code-tab active" data-tab="css" onclick="switchCodeTab('css')">CSS</button>
+<button class="code-tab" data-tab="tailwind" onclick="switchCodeTab('tailwind')">Tailwind</button>
+</div>
+<button class="copy-btn" onclick="copyCode()">Copy</button>
+<div class="code-content" id="codeOutput"></div>
+</div>
+</section>
+
+<section class="features container" id="features">
+<div class="feature">
+<h3>Multiple Layers</h3>
+<p>Add up to 5 shadow layers with independent controls. Drag to reorder for perfect stacking.</p>
+</div>
+<div class="feature">
+<h3>20+ Presets</h3>
+<p>Material Design elevation, Neumorphism, Glows, and more — one click to apply any preset.</p>
+</div>
+<div class="feature">
+<h3>Live Preview</h3>
+<p>See your shadow update in real-time as you adjust offsets, blur, spread, color, and opacity.</p>
+</div>
+<div class="feature">
+<h3>Tailwind Output</h3>
+<p>Get the equivalent Tailwind CSS arbitrary value class alongside standard CSS for quick integration.</p>
+</div>
+</section>
+
+<section class="faq container" id="faq">
+<div class="panel-title" style="font-size:16px;margin-bottom:12px">Frequently Asked Questions</div>
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is CSS box-shadow?</div>
+<div class="faq-a">CSS box-shadow is a property that adds shadow effects around an element's frame. You can set multiple effects separated by commas. Each shadow is defined by horizontal and vertical offsets, blur radius, spread radius, and color.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How do I create a neumorphism shadow?</div>
+<div class="faq-a">Neumorphism combines a light shadow on one side and a dark shadow on the opposite side of an element to create a soft, extruded plastic look. Use our Neumorphism presets to get started instantly.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Can I use multiple shadows on one element?</div>
+<div class="faq-a">Yes! CSS box-shadow supports comma-separated values for multiple shadow layers. Our generator supports up to 5 layers with drag-to-reorder functionality.</div>
+</div>
+</section>
+
+<section class="email-widget container">
+<h3>Get CSS Tips in Your Inbox</h3>
+<p>Subscribe for weekly CSS tricks, new presets, and design inspiration.</p>
+<form class="email-form" onsubmit="event.preventDefault();showToast('Subscribed!')">
+<input type="email" placeholder="you@example.com" required>
+<button type="submit">Subscribe</button>
+</form>
+</section>
+
+<section class="cross-links container">
+<a class="cross-link" href="https://box-shadow.pages.dev">
+<span class="icon">🎨</span>
+<span class="label">Box Shadow Generator</span>
+</a>
+<a class="cross-link" href="https://css-gradient.pages.dev">
+<span class="icon">🌈</span>
+<span class="label">CSS Gradient Generator</span>
+</a>
+<a class="cross-link" href="https://css-buttons.pages.dev">
+<span class="icon">🔘</span>
+<span class="label">CSS Button Generator</span>
+</a>
+<a class="cross-link" href="https://glassmorphism.pages.dev">
+<span class="icon">🪟</span>
+<span class="label">Glassmorphism Generator</span>
+</a>
+</section>
+
+<footer>
+<div class="container">
+<p>Box Shadow Generator — Free CSS Shadow Maker &copy; 2026. Built for developers and designers.</p>
+</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRESETS = [
+  {name:'Material Elevation 1', layers:[{x:0,y:1,blur:3,spread:0,color:'#000000',opacity:.12,inset:false},{x:0,y:1,blur:2,spread:-1,color:'#000000',opacity:.08,inset:false}]},
+  {name:'Material Elevation 2', layers:[{x:0,y:1,blur:5,spread:0,color:'#000000',opacity:.12,inset:false},{x:0,y:2,blur:4,spread:-1,color:'#000000',opacity:.08,inset:false}]},
+  {name:'Material Elevation 3', layers:[{x:0,y:3,blur:6,spread:-1,color:'#000000',opacity:.12,inset:false},{x:0,y:2,blur:4,spread:-1,color:'#000000',opacity:.08,inset:false}]},
+  {name:'Material Elevation 4', layers:[{x:0,y:4,blur:6,spread:-1,color:'#000000',opacity:.12,inset:false},{x:0,y:2,blur:4,spread:-1,color:'#000000',opacity:.08,inset:false}]},
+  {name:'Material Elevation 6', layers:[{x:0,y:5,blur:10,spread:-2,color:'#000000',opacity:.15,inset:false},{x:0,y:3,blur:5,spread:-3,color:'#000000',opacity:.1,inset:false}]},
+  {name:'Material Elevation 8', layers:[{x:0,y:8,blur:10,spread:-3,color:'#000000',opacity:.15,inset:false},{x:0,y:3,blur:6,spread:-3,color:'#000000',opacity:.1,inset:false}]},
+  {name:'Material Elevation 12', layers:[{x:0,y:10,blur:15,spread:-3,color:'#000000',opacity:.15,inset:false},{x:0,y:4,blur:6,spread:-4,color:'#000000',opacity:.1,inset:false}]},
+  {name:'Material Elevation 16', layers:[{x:0,y:12,blur:18,spread:-4,color:'#000000',opacity:.18,inset:false},{x:0,y:5,blur:10,spread:-4,color:'#000000',opacity:.1,inset:false}]},
+  {name:'Material Elevation 24', layers:[{x:0,y:16,blur:24,spread:-5,color:'#000000',opacity:.2,inset:false},{x:0,y:6,blur:12,spread:-6,color:'#000000',opacity:.12,inset:false}]},
+  {name:'Neumorphism Light', layers:[{x:6,y:6,blur:12,spread:0,color:'#cccccc',opacity:.5,inset:false},{x:-6,y:-6,blur:12,spread:0,color:'#ffffff',opacity:.5,inset:false}]},
+  {name:'Neumorphism Dark', layers:[{x:6,y:6,blur:12,spread:0,color:'#000000',opacity:.4,inset:false},{x:-6,y:-6,blur:12,spread:0,color:'#333333',opacity:.2,inset:false}]},
+  {name:'Soft Shadow', layers:[{x:0,y:8,blur:24,spread:0,color:'#000000',opacity:.15,inset:false}]},
+  {name:'Hard Shadow', layers:[{x:4,y:4,blur:0,spread:0,color:'#000000',opacity:.25,inset:false}]},
+  {name:'Glow Blue', layers:[{x:0,y:0,blur:20,spread:0,color:'#3b82f6',opacity:.6,inset:false}]},
+  {name:'Glow Purple', layers:[{x:0,y:0,blur:20,spread:0,color:'#8b5cf6',opacity:.6,inset:false}]},
+  {name:'Inset Shadow', layers:[{x:0,y:2,blur:4,spread:0,color:'#000000',opacity:.25,inset:true}]},
+  {name:'Layered Depth', layers:[{x:0,y:1,blur:2,spread:0,color:'#000000',opacity:.1,inset:false},{x:0,y:2,blur:4,spread:0,color:'#000000',opacity:.1,inset:false},{x:0,y:5,blur:10,spread:0,color:'#000000',opacity:.1,inset:false}]},
+  {name:'Crisp Edge', layers:[{x:2,y:2,blur:0,spread:0,color:'#000000',opacity:.15,inset:false},{x:4,y:4,blur:0,spread:0,color:'#000000',opacity:.1,inset:false}]},
+  {name:'Dreamy', layers:[{x:0,y:10,blur:40,spread:-10,color:'#6366f1',opacity:.3,inset:false},{x:0,y:4,blur:12,spread:0,color:'#000000',opacity:.1,inset:false}]},
+  {name:'Elegant Lift', layers:[{x:0,y:1,blur:3,spread:0,color:'#000000',opacity:.08,inset:false},{x:0,y:8,blur:16,spread:0,color:'#000000',opacity:.06,inset:false},{x:0,y:24,blur:48,spread:0,color:'#000000',opacity:.04,inset:false}]}
+];
+
+let layers = [{x:0,y:4,blur:12,spread:0,color:'#000000',opacity:.15,inset:false}];
+let activeLayer = 0;
+let currentCodeTab = 'css';
+let dragSrcIdx = null;
+
+function hexToRgba(hex, opacity) {
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${opacity})`;
+}
+
+function buildShadowString() {
+  return layers.map(l => `${l.inset?'inset ':''}${l.x}px ${l.y}px ${l.blur}px ${l.spread}px ${hexToRgba(l.color, l.opacity)}`).join(', ');
+}
+
+function buildTailwindClass() {
+  const val = layers.map(l => `${l.inset?'inset ':''}${l.x}px ${l.y}px ${l.blur}px ${l.spread}px ${hexToRgba(l.color, l.opacity)}`).join(', ');
+  return `shadow-[${val.replace(/\s+/g,'_').replace(/,/g,',')}]`;
+}
+
+function updatePreview() {
+  document.getElementById('previewBox').style.boxShadow = buildShadowString();
+  updateCodeOutput();
+}
+
+function updateCodeOutput() {
+  const el = document.getElementById('codeOutput');
+  if (currentCodeTab === 'css') {
+    el.textContent = `box-shadow: ${buildShadowString()};`;
+  } else {
+    el.textContent = buildTailwindClass();
+  }
+}
+
+function switchCodeTab(tab) {
+  currentCodeTab = tab;
+  document.querySelectorAll('.code-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  updateCodeOutput();
+}
+
+function copyCode() {
+  navigator.clipboard.writeText(document.getElementById('codeOutput').textContent).then(() => showToast('Copied!'));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function renderLayerTabs() {
+  const el = document.getElementById('layerTabs');
+  el.innerHTML = '';
+  layers.forEach((_, i) => {
+    const tab = document.createElement('div');
+    tab.className = 'layer-tab' + (i === activeLayer ? ' active' : '');
+    tab.draggable = true;
+    tab.textContent = `Layer ${i+1}`;
+    if (layers.length > 1) {
+      const del = document.createElement('span');
+      del.className = 'del';
+      del.textContent = '×';
+      del.onclick = e => { e.stopPropagation(); layers.splice(i,1); if(activeLayer>=layers.length) activeLayer=layers.length-1; renderLayerTabs(); renderLayerControls(); updatePreview(); };
+      tab.appendChild(del);
+    }
+    tab.onclick = () => { activeLayer = i; renderLayerTabs(); renderLayerControls(); };
+    tab.ondragstart = e => { dragSrcIdx = i; e.dataTransfer.effectAllowed = 'move'; };
+    tab.ondragover = e => { e.preventDefault(); tab.classList.add('drag-over'); };
+    tab.ondragleave = () => tab.classList.remove('drag-over');
+    tab.ondrop = e => { e.preventDefault(); tab.classList.remove('drag-over'); if(dragSrcIdx!==null&&dragSrcIdx!==i){const item=layers.splice(dragSrcIdx,1)[0];layers.splice(i,0,item);if(activeLayer===dragSrcIdx)activeLayer=i;renderLayerTabs();updatePreview();}dragSrcIdx=null; };
+    el.appendChild(tab);
+  });
+  const btn = document.createElement('button');
+  btn.className = 'add-layer-btn';
+  btn.textContent = '+ Add Layer';
+  btn.disabled = layers.length >= 5;
+  btn.onclick = () => { layers.push({x:0,y:4,blur:12,spread:0,color:'#000000',opacity:.15,inset:false}); activeLayer=layers.length-1; renderLayerTabs(); renderLayerControls(); updatePreview(); };
+  el.appendChild(btn);
+}
+
+function renderLayerControls() {
+  const el = document.getElementById('layerControls');
+  const l = layers[activeLayer];
+  if (!l) { el.innerHTML = ''; return; }
+  el.innerHTML = `
+    <div class="control-group">
+      <label>Offset X <span id="vX">${l.x}</span></label>
+      <input type="range" min="-50" max="50" value="${l.x}" oninput="layers[activeLayer].x=+this.value;document.getElementById('vX').textContent=this.value;updatePreview()">
+    </div>
+    <div class="control-group">
+      <label>Offset Y <span id="vY">${l.y}</span></label>
+      <input type="range" min="-50" max="50" value="${l.y}" oninput="layers[activeLayer].y=+this.value;document.getElementById('vY').textContent=this.value;updatePreview()">
+    </div>
+    <div class="control-group">
+      <label>Blur <span id="vB">${l.blur}</span></label>
+      <input type="range" min="0" max="100" value="${l.blur}" oninput="layers[activeLayer].blur=+this.value;document.getElementById('vB').textContent=this.value;updatePreview()">
+    </div>
+    <div class="control-group">
+      <label>Spread <span id="vS">${l.spread}</span></label>
+      <input type="range" min="-50" max="50" value="${l.spread}" oninput="layers[activeLayer].spread=+this.value;document.getElementById('vS').textContent=this.value;updatePreview()">
+    </div>
+    <div class="control-group">
+      <label>Color</label>
+      <input type="color" value="${l.color}" oninput="layers[activeLayer].color=this.value;updatePreview()">
+    </div>
+    <div class="control-group">
+      <label>Opacity <span id="vO">${l.opacity}</span></label>
+      <input type="range" min="0" max="1" step="0.01" value="${l.opacity}" oninput="layers[activeLayer].opacity=+this.value;document.getElementById('vO').textContent=this.value;updatePreview()">
+    </div>
+    <div class="control-group full">
+      <div class="toggle-row">
+        <span style="font-size:13px;color:var(--text2)">Inset</span>
+        <label class="toggle"><input type="checkbox" ${l.inset?'checked':''} onchange="layers[activeLayer].inset=this.checked;updatePreview()"><span class="slider"></span></label>
+      </div>
+    </div>`;
+}
+
+function renderPresets() {
+  const grid = document.getElementById('presetsGrid');
+  PRESETS.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'preset-card';
+    const shadow = p.layers.map(l => `${l.inset?'inset ':''}${l.x}px ${l.y}px ${l.blur}px ${l.spread}px ${hexToRgba(l.color,l.opacity)}`).join(', ');
+    card.innerHTML = `<div class="preset-preview" style="box-shadow:${shadow}"></div><div class="preset-name">${p.name}</div>`;
+    card.onclick = () => { layers = JSON.parse(JSON.stringify(p.layers)); activeLayer = 0; renderLayerTabs(); renderLayerControls(); updatePreview(); };
+    grid.appendChild(card);
+  });
+}
+
+renderLayerTabs(); renderLayerControls(); renderPresets(); updatePreview();
+</script>
+<script>!function(){var i=new Image;i.src="https://email-collector.chesten.workers.dev/track?u="+encodeURIComponent(location.href)+"&r="+encodeURIComponent(document.referrer)}();</script></body>
+</html>
